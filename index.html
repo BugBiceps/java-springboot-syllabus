@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java &amp; Spring Boot — Syllabus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F6F8F5;
+    --bg-raised: #FFFFFF;
+    --ink: #10231A;
+    --ink-dim: #4C5F55;
+    --ink-faint: #8CA097;
+    --line: #DDE6DE;
+    --accent: #1E7A4C;
+    --accent-soft: #E6F2EA;
+    --accent-strong: #0F5C36;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+    --shadow: 0 1px 2px rgba(16,35,26,0.04);
+  }
+
+  html[data-theme="dark"]{
+    --bg: #0B0F0D;
+    --bg-raised: #101613;
+    --ink: #E7F1EA;
+    --ink-dim: #93A79C;
+    --ink-faint: #4F6259;
+    --line: #1E2723;
+    --accent: #3FD98C;
+    --accent-soft: #132420;
+    --accent-strong: #6BF0AC;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    transition: background .35s ease, color .35s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 18px 6vw;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--ink-dim);
+  }
+  .brand b{
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .brand .dot{
+    color: var(--accent);
+  }
+
+  .theme-toggle{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 6px 6px 14px;
+    cursor: pointer;
+    transition: border-color .25s ease;
+  }
+  .theme-toggle:hover{ border-color: var(--accent); }
+  .toggle-track{
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .toggle-thumb{
+    position:absolute;
+    top: 1px;
+    left: 1px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: transform .3s cubic-bezier(.4,0,.2,1);
+  }
+  html[data-theme="dark"] .toggle-thumb{ transform: translateX(16px); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 9vh 6vw 7vh;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 18px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width: 7px; height:7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .hero h1{
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: clamp(32px, 5vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    max-width: 16ch;
+  }
+  .hero h1 .slash{ color: var(--accent); }
+  .hero p{
+    max-width: 58ch;
+    color: var(--ink-dim);
+    font-size: 16px;
+    margin: 0 0 34px;
+  }
+
+  .meta-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+  .meta-item{
+    font-family: var(--mono);
+  }
+  .meta-item .n{
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    display:block;
+  }
+  .meta-item .l{
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Layout ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+  }
+
+  .rail{
+    position: sticky;
+    top: 66px;
+    align-self: start;
+    height: calc(100vh - 66px);
+    overflow-y: auto;
+    padding: 40px 0 40px 6vw;
+    border-right: 1px solid var(--line);
+  }
+  .rail-title{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+  .rail a{
+    display:block;
+    text-decoration:none;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+    padding: 9px 0;
+    border-left: 2px solid transparent;
+    padding-left: 12px;
+    margin-left: -13px;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .rail a:hover{ color: var(--ink); }
+  .rail a.active{
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  main{
+    padding: 40px 6vw 100px 5vw;
+    max-width: 980px;
+  }
+
+  /* ---------- Phase block ---------- */
+  .phase{
+    padding: 56px 0;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 90px;
+  }
+  .phase:first-child{ padding-top: 8px; }
+  .phase:last-child{ border-bottom: none; }
+
+  .phase-head{
+    display:flex;
+    align-items:flex-start;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .phase-num{
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 11px;
+    white-space: nowrap;
+  }
+  .phase-title{
+    font-family: var(--mono);
+    font-size: clamp(20px, 2.4vw, 27px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 2px 0 0;
+  }
+
+  .module{
+    margin: 0 0 30px;
+    padding-left: 2px;
+  }
+  .module:last-of-type{ margin-bottom: 0; }
+  .module-title{
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .learn-label{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 10px;
+  }
+
+  ul.topics{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+  }
+  ul.topics li{
+    position: relative;
+    padding-left: 20px;
+    font-size: 14.5px;
+    color: var(--ink-dim);
+  }
+  ul.topics li::before{
+    content:"";
+    position:absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 1px;
+    opacity: 0.55;
+  }
+  ul.topics li b, ul.topics li strong{
+    color: var(--ink);
+    font-weight: 600;
+  }
+  ul.topics li code{
+    font-family: var(--mono);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  .project-tag{
+    display:inline-flex;
+    align-items:center;
+    gap: 9px;
+    margin-top: 26px;
+    padding: 10px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+  }
+  .project-tag::before{
+    content: "▸";
+    font-size: 11px;
+  }
+
+  footer{
+    padding: 40px 6vw 60px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* ---------- Mobile nav drawer ---------- */
+  .mob-nav-toggle{
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: border-color .25s ease;
+  }
+  .mob-nav-toggle:hover{ border-color: var(--accent); }
+
+  .mob-drawer{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+  }
+  .mob-drawer.open{ display: block; }
+  .mob-drawer-backdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+  }
+  .mob-drawer-panel{
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: min(80vw, 280px);
+    background: var(--bg-raised);
+    border-right: 1px solid var(--line);
+    padding: 28px 24px 40px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .mob-drawer-close{
+    align-self: flex-end;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    cursor: pointer;
+    margin-bottom: 24px;
+  }
+  .mob-drawer-panel .rail-title{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+  .mob-drawer-panel a{
+    display: block;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-dim);
+    padding: 11px 0 11px 12px;
+    border-left: 2px solid transparent;
+    border-bottom: 1px solid var(--line);
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .mob-drawer-panel a:last-child{ border-bottom: none; }
+  .mob-drawer-panel a:hover{ color: var(--ink); }
+  .mob-drawer-panel a.active{
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  @media (max-width: 860px){
+    .layout{ grid-template-columns: 1fr; }
+    .rail{ display: none; }
+    main{ padding: 24px 5vw 80px; }
+
+    /* Hero */
+    .hero{ padding: 6vh 5vw 5vh; }
+    .hero h1{ font-size: clamp(28px, 8vw, 42px); }
+    .hero p{ font-size: 15px; }
+    .meta-row{ gap: 20px; }
+    .meta-item .n{ font-size: 22px; }
+
+    /* Topbar */
+    .topbar{ padding: 14px 5vw; }
+    .brand{ font-size: 12px; }
+    .mob-nav-toggle{ display: flex; }
+
+    /* Phase */
+    .phase{ padding: 40px 0; scroll-margin-top: 70px; }
+    .phase-head{ flex-direction: column; gap: 10px; }
+    .phase-title{ font-size: clamp(18px, 5vw, 24px); }
+
+    /* Topics */
+    ul.topics li{ font-size: 14px; line-height: 1.5; }
+    ul.topics li code{ font-size: 0.85em; word-break: break-all; }
+
+    /* Project tag */
+    .project-tag{ margin-top: 20px; font-size: 11px; }
+
+    footer{ padding: 30px 5vw 48px; flex-direction: column; gap: 6px; }
+  }
+
+  @media (max-width: 480px){
+    .hero h1{ font-size: clamp(24px, 9vw, 36px); }
+    .brand span:not(.dot):not(b){ display: none; }
+    .theme-toggle span:first-child{ display: none; }
+    .theme-toggle{ padding: 6px; }
+    .meta-item .n{ font-size: 20px; }
+    ul.topics li{ font-size: 13.5px; }
+    .module-title{ font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot">●</span> <b>java-springboot</b>/syllabus.md</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="mob-nav-toggle" id="mobNavToggle" aria-label="Open navigation">☰ Phases</button>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <span id="themeLabel">Dark</span>
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+  </div>
+</div>
+
+<!-- Mobile drawer -->
+<div class="mob-drawer" id="mobDrawer" role="dialog" aria-modal="true" aria-label="Navigation">
+  <div class="mob-drawer-backdrop" id="mobBackdrop"></div>
+  <div class="mob-drawer-panel">
+    <button class="mob-drawer-close" id="mobDrawerClose">✕ Close</button>
+    <div class="rail-title">Phases</div>
+    <a href="#phase-1" class="mob-link">01 · Core Java Foundation</a>
+    <a href="#phase-2" class="mob-link">02 · Web Fundamentals</a>
+    <a href="#phase-3" class="mob-link">03 · Spring &amp; Spring Boot</a>
+    <a href="#phase-4" class="mob-link">04 · SQL Master Class</a>
+    <a href="#phase-5" class="mob-link">05 · Advanced Boot + Ecosystem</a>
+  </div>
+</div>
+
+<section class="hero">
+  <p class="hero-eyebrow">Structured Curriculum</p>
+  <h1>Java <span class="slash">&amp;</span> Spring Boot<br>Syllabus</h1>
+  <p>A beginner-friendly path through Java and Spring Boot. We keep things simple on purpose — some industry standards are intentionally skipped so the focus stays on learning. Once you're comfortable here, a full paid course covering Spring AI, Microservices, Kafka, Docker, and more is coming. For now, let's get started.</p>
+  <div class="meta-row">
+    <div class="meta-item"><span class="n">05</span><span class="l">Phases</span></div>
+    <div class="meta-item"><span class="n">17</span><span class="l">Modules</span></div>
+    <div class="meta-item"><span class="n">05</span><span class="l">Projects</span></div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="rail" id="rail">
+    <div class="rail-title">Phases</div>
+    <a href="#phase-1">01 · Core Java Foundation</a>
+    <a href="#phase-2">02 · Web Fundamentals</a>
+    <a href="#phase-3">03 · Spring &amp; Spring Boot</a>
+    <a href="#phase-4">04 · SQL Master Class</a>
+    <a href="#phase-5">05 · Advanced Boot + Ecosystem</a>
+  </nav>
+
+  <main>
+
+    <!-- PHASE 1 -->
+    <section class="phase" id="phase-1">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 01</span>
+        <h2 class="phase-title">Core Java Foundation</h2>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">1. Java Basics Refresher</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li><b>JVM, JDK, JRE</b> — how Java runs under the hood</li>
+          <li>Data types, variables, operators</li>
+          <li>Control statements — <code>if</code>, <code>switch</code>, loops</li>
+          <li>Arrays &amp; Strings</li>
+          <li>Methods &amp; overloading</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">2. Object-Oriented Programming (OOP)</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Classes &amp; Objects</li>
+          <li>Constructors &amp; <code>this</code> keyword</li>
+          <li>Inheritance, Composition, Association</li>
+          <li>Method Overriding &amp; Polymorphism</li>
+          <li><code>super</code> keyword</li>
+          <li>Abstract classes &amp; Interfaces</li>
+          <li>Encapsulation &amp; Access Modifiers</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">3. Core Java Advanced</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Exception Handling — Checked, Unchecked, Custom</li>
+          <li>Collections Framework</li>
+          <li>Generics</li>
+          <li>Java I/O &amp; NIO</li>
+          <li>Multithreading &amp; Concurrency basics</li>
+          <li>Lambda expressions &amp; Streams API</li>
+          <li>Functional Interfaces</li>
+          <li>Java 8–17 Features — <code>var</code>, records, switch expressions, pattern matching</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="phase" id="phase-2">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 02</span>
+        <h2 class="phase-title">Web Fundamentals</h2>
+      </div>
+
+      <div class="module">
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Introduction to the Web</li>
+          <li>URLs &amp; Resources</li>
+          <li>Client-Server Interaction</li>
+          <li>REST &amp; APIs</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="phase" id="phase-3">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 03</span>
+        <h2 class="phase-title">Spring &amp; Spring Boot Fundamentals</h2>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">1. Spring Core Concepts</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Dependency Injection (DI) &amp; Inversion of Control (IoC)</li>
+          <li>Spring Beans &amp; Scopes</li>
+          <li>Bean lifecycle &amp; <code>@PostConstruct</code> / <code>@PreDestroy</code></li>
+          <li>Core annotations — <code>@Controller</code>, <code>@Component</code>, <code>@Service</code>, <code>@Repository</code></li>
+          <li><code>@Autowired</code> &amp; Qualifiers</li>
+          <li>Spring Configuration — Java-based, XML-based, Annotation-based</li>
+          <li>Spring Boot Interceptors</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">2. Spring Boot Basics</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>What is Spring Boot? Why it's used?</li>
+          <li><code>application.properties</code> &amp; <code>application.yml</code></li>
+          <li>Auto-configuration &amp; Starter dependencies</li>
+          <li>Spring Boot project structure</li>
+          <li>Running a Spring Boot application</li>
+          <li>Profiles in Spring Boot — dev, test, prod</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">3. Building REST APIs</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li><code>@RestController</code> vs <code>@Controller</code></li>
+          <li>Request mapping annotations — <code>@GetMapping</code>, <code>@PostMapping</code>, etc.</li>
+          <li>Path variables &amp; query parameters</li>
+          <li>Request &amp; Response objects — <code>@RequestBody</code>, <code>@ResponseBody</code></li>
+          <li>JSON serialization/deserialization — Jackson</li>
+          <li>Connecting with other microservices — Feign Clients</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section class="phase" id="phase-4">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 04</span>
+        <h2 class="phase-title">SQL Master Class</h2>
+      </div>
+
+      <div class="module">
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>What is a relational database? Tables, rows, columns, constraints</li>
+          <li>Queries in SQL — DML, DQL, DDL</li>
+          <li>Primary vs foreign keys, candidate keys</li>
+          <li>Normalization — 1NF, 2NF, 3NF, BCNF</li>
+          <li>Table Joins in SQL</li>
+          <li>Indexing and scaling SQL servers</li>
+          <li>Transactions and concurrency in SQL</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 5 -->
+    <section class="phase" id="phase-5">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 05</span>
+        <h2 class="phase-title">Advanced Spring Boot + Ecosystem</h2>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">1. Spring Data JPA &amp; Databases</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Introduction to ORM &amp; Hibernate</li>
+          <li>JPA annotations — <code>@Entity</code>, <code>@Id</code>, <code>@GeneratedValue</code></li>
+          <li>Repository pattern &amp; Spring Data Repositories</li>
+          <li>Derived query methods</li>
+          <li>JPQL &amp; native queries</li>
+          <li>Pagination &amp; sorting</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">2. Spring Boot with MySQL/PostgreSQL</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Connecting to relational databases</li>
+          <li>Transactions — <code>@Transactional</code></li>
+          <li>Database migrations with Flyway/Liquibase</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">3. Validation &amp; Error Handling</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Bean validation with <code>@Valid</code> &amp; <code>@NotNull</code></li>
+          <li>Global exception handling — <code>@ControllerAdvice</code></li>
+          <li>Custom error responses</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">4. Spring Security</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Basics of authentication &amp; authorization</li>
+          <li>In-memory authentication</li>
+          <li>Role-based access control</li>
+          <li>JWT authentication &amp; stateless APIs</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">5. Spring Boot Integrations</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Sending emails</li>
+          <li>Scheduling tasks — <code>@Scheduled</code></li>
+          <li>File uploads &amp; downloads</li>
+          <li>REST API consumption — RestTemplate &amp; WebClient</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">6. Deployment</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Packaging your Spring Boot application</li>
+          <li>Maven / Gradle build — <code>mvn clean package</code> produces a fat JAR</li>
+          <li>Run locally — <code>java -jar target/app.jar</code></li>
+          <li>Configuring <code>application.properties</code> for the prod profile</li>
+          <li>Externalizing secrets — env vars, <code>.env</code> files, AWS SSM, etc.</li>
+          <li>Deployment on Render / Railway / Heroku</li>
+          <li>CI/CD for Spring Boot</li>
+          <li>Deploying a SQL DB independently — Neon / Supabase</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span>java-springboot / syllabus.md</span>
+  <span>5 phases · end-to-end</span>
+</footer>
+
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+
+  function applyTheme(theme){
+    root.setAttribute('data-theme', theme);
+    themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+  }
+
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark ? 'dark' : 'light');
+
+  toggleBtn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // Mobile drawer
+  const mobDrawer   = document.getElementById('mobDrawer');
+  const mobToggle   = document.getElementById('mobNavToggle');
+  const mobClose    = document.getElementById('mobDrawerClose');
+  const mobBackdrop = document.getElementById('mobBackdrop');
+
+  function openDrawer(){
+    mobDrawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer(){
+    mobDrawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  mobToggle.addEventListener('click', openDrawer);
+  mobClose.addEventListener('click', closeDrawer);
+  mobBackdrop.addEventListener('click', closeDrawer);
+
+  // Close drawer on nav link click
+  document.querySelectorAll('.mob-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // Scrollspy — desktop rail + mobile drawer links
+  const sections = document.querySelectorAll('.phase');
+  const links    = document.querySelectorAll('.rail a, .mob-link');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.rail a[href="#' + entry.target.id + '"], .mob-link[href="#' + entry.target.id + '"]')
+          .forEach(a => a.classList.add('active'));
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
