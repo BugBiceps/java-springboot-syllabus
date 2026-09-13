@@ -3,34 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Java Full Stack — Syllabus</title>
+<title>The Arc — Syllabus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: 'ChineseRocks';
+    src: url('chinese rocks rg.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+<style>
   :root{
-    --bg: #F6F8F5;
-    --bg-raised: #FFFFFF;
-    --ink: #10231A;
-    --ink-dim: #4C5F55;
-    --ink-faint: #8CA097;
-    --line: #DDE6DE;
-    --accent: #1E7A4C;
-    --accent-soft: #E6F2EA;
-    --accent-strong: #0F5C36;
+    --bg: #ffffff;
+    --bg-raised: #f5f5f5;
+    --ink: #0f0e0e;
+    --ink-dim: #2a2a2a;
+    --ink-faint: #888888;
+    --line: #e0e0e0;
+    --accent: #d21c1c;
+    --accent-soft: #fde8e8;
+    --accent-strong: #a01010;
     --mono: 'JetBrains Mono', monospace;
     --sans: 'Inter', sans-serif;
+    --display: 'ChineseRocks', 'JetBrains Mono', monospace;
   }
 
   html[data-theme="dark"]{
-    --bg: #0B0F0D;
-    --bg-raised: #101613;
-    --ink: #E7F1EA;
-    --ink-dim: #93A79C;
-    --ink-faint: #4F6259;
-    --line: #1E2723;
-    --accent: #3FD98C;
-    --accent-soft: #132420;
-    --accent-strong: #6BF0AC;
+    --bg: #0f0e0e;
+    --bg-raised: #161212;
+    --ink: #ffffff;
+    --ink-dim: #d4b896;
+    --ink-faint: #5c3d2a;
+    --line: #2a1010;
+    --accent: #d21c1c;
+    --accent-soft: #1f0606;
+    --accent-strong: #ff5555;
   }
 
   *{ box-sizing: border-box; }
@@ -51,18 +61,25 @@
     position: sticky; top: 0; z-index: 50;
     display:flex; align-items:center; justify-content: space-between;
     padding: 18px 6vw;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
+    border-top: 2px solid var(--accent);
   }
 
   .brand{
-    display:flex; align-items:baseline; gap:10px;
-    font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em;
-    color: var(--ink-dim);
+    display:flex; align-items:center; gap:10px;
+    font-family: var(--display); font-size: 20px; letter-spacing: 0.06em;
+    color: var(--ink);
+    text-decoration: none;
   }
-  .brand b{ color: var(--ink); font-weight: 700; }
-  .brand .dot{ color: var(--accent); }
+  .brand-logo{
+    height: 56px;
+    width: auto;
+    display: block;
+    filter: drop-shadow(0 0 8px rgba(210,28,28,0.6));
+  }
+  .brand b{ color: var(--ink); font-weight: normal; }
 
   .theme-toggle{
     display:flex; align-items:center; gap: 8px;
@@ -86,7 +103,7 @@
 
   .hero{ padding: 8vh 6vw 6vh; border-bottom: 1px solid var(--line); }
   .hero-eyebrow{
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em;
+    font-family: var(--display); font-size: 13px; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--accent); margin: 0 0 18px;
     display:flex; align-items:center; gap: 10px;
   }
@@ -95,9 +112,10 @@
     background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft);
   }
   .hero h1{
-    font-family: var(--mono); font-weight: 800;
-    font-size: clamp(30px, 4.6vw, 54px); line-height: 1.08;
-    letter-spacing: -0.01em; margin: 0 0 20px; max-width: 18ch;
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(32px, 5vw, 62px); line-height: 1.05;
+    letter-spacing: 0.01em; margin: 0 0 20px; max-width: 18ch;
+    text-shadow: 0 2px 24px rgba(210,28,28,0.18);
   }
   .hero h1 .slash{ color: var(--accent); }
   .hero p{ max-width: 60ch; color: var(--ink-dim); font-size: 16px; margin: 0 0 34px; }
@@ -107,30 +125,47 @@
   .meta-item .n{ font-size: 26px; font-weight: 700; color: var(--ink); display:block; }
   .meta-item .l{ font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-faint); }
 
-  .layout{ display:grid; grid-template-columns: 240px 1fr; gap: 0; }
+  .layout{ display:grid; grid-template-columns: 280px 1fr; gap: 0; }
 
   .rail{
     position: sticky; top: 66px; align-self: start;
     height: calc(100vh - 66px); overflow-y: auto;
-    padding: 36px 12px 40px 6vw; border-right: 1px solid var(--line);
+    padding: 28px 16px 40px 24px; border-right: 1px solid var(--line);
+    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
   }
+  .rail::-webkit-scrollbar{ width: 4px; }
+  .rail::-webkit-scrollbar-track{ background: transparent; }
+  .rail::-webkit-scrollbar-thumb{ background: var(--line); border-radius: 4px; }
+
   .rail-title{
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--ink-faint); margin-bottom: 14px;
+    text-transform: uppercase; color: var(--ink-faint); margin-bottom: 16px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line);
   }
   .rail a{
-    display:block; text-decoration:none; font-family: var(--mono); font-size: 12.5px;
-    color: var(--ink-dim); padding: 7px 0; border-left: 2px solid transparent;
-    padding-left: 12px; margin-left: -13px;
-    transition: color .2s ease, border-color .2s ease; white-space: nowrap;
+    display:flex; align-items:baseline; justify-content: space-between;
+    text-decoration:none; font-family: var(--mono); font-size: 12px;
+    color: var(--ink-dim); padding: 8px 10px; border-left: 2px solid transparent;
+    margin-left: -11px; border-radius: 0 6px 6px 0;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+    gap: 8px;
+  }
+  .rail a .rail-label{ flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rail a .rail-time{
+    font-size: 10px; letter-spacing: 0.04em; color: var(--ink-faint);
+    background: var(--bg-raised); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 6px; white-space: nowrap; flex-shrink: 0;
+    transition: color .2s ease;
   }
   .rail a .tag{
-    display:inline-block; margin-left: 8px; font-size: 9px; letter-spacing: 0.08em;
+    display:inline-block; font-size: 9px; letter-spacing: 0.08em;
     color: var(--accent); background: var(--accent-soft); border-radius: 4px;
-    padding: 1px 5px; vertical-align: middle;
+    padding: 1px 5px; flex-shrink: 0;
   }
-  .rail a:hover{ color: var(--ink); }
-  .rail a.active{ color: var(--accent); border-left-color: var(--accent); }
+  .rail a:hover{ color: var(--ink); background: var(--accent-soft); }
+  .rail a:hover .rail-time{ color: var(--accent-strong); border-color: var(--accent); }
+  .rail a.active{ color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+  .rail a.active .rail-time{ color: var(--accent-strong); border-color: var(--accent); }
 
   main{ padding: 40px 6vw 100px 5vw; max-width: 980px; }
 
@@ -138,28 +173,40 @@
   .phase:first-child{ padding-top: 8px; }
   .phase:last-child{ border-bottom: none; }
 
-  .phase-head{ display:flex; align-items:flex-start; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+  .phase-head{ display:flex; align-items:center; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
   .phase-num{
-    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    font-family: var(--display); font-size: 13px; font-weight: normal;
     color: var(--accent); background: var(--accent-soft);
-    border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; white-space: nowrap;
+    border: 1px solid var(--accent); border-radius: 8px; padding: 6px 13px; white-space: nowrap;
+    box-shadow: 0 0 12px rgba(210,28,28,0.25);
+    letter-spacing: 0.08em;
   }
   .phase-title{
-    font-family: var(--mono); font-size: clamp(19px, 2.2vw, 26px);
-    font-weight: 700; letter-spacing: -0.01em; margin: 2px 0 0;
+    font-family: var(--display); font-size: clamp(19px, 2.2vw, 28px);
+    font-weight: 700; letter-spacing: 0.01em; margin: 2px 0 0;
   }
   .phase-note{
     font-family: var(--mono); font-size: 11px; color: var(--ink-faint);
     background: var(--bg-raised); border: 1px dashed var(--line); border-radius: 6px;
     padding: 5px 10px; margin-left: auto;
   }
+  .phase-time{
+    font-family: var(--mono); font-size: 11px; font-weight: 700;
+    color: var(--accent-strong); background: var(--accent-soft);
+    border: 1px solid var(--accent); border-radius: 6px;
+    padding: 5px 10px; margin-left: auto; white-space: nowrap;
+  }
+  .phase-head .phase-time + .phase-note{
+    margin-left: 8px;
+  }
 
   .module{ margin: 0 0 28px; padding-left: 2px; }
   .module:last-of-type{ margin-bottom: 0; }
   .module-title{
     font-family: var(--sans); font-weight: 600; font-size: 15px;
-    color: var(--ink); margin: 0 0 12px; padding-bottom: 8px;
+    color: var(--ink); margin: 0 0 12px; padding: 6px 0 8px 12px;
     border-bottom: 1px dashed var(--line);
+    border-left: 3px solid var(--accent);
   }
 
   .learn-label{
@@ -171,7 +218,8 @@
   ul.topics li{ position: relative; padding-left: 20px; font-size: 14.5px; color: var(--ink-dim); }
   ul.topics li::before{
     content:""; position:absolute; left: 0; top: 8px; width: 6px; height: 6px;
-    background: var(--accent); border-radius: 1px; opacity: 0.55;
+    background: var(--accent); border-radius: 1px; opacity: 0.8;
+    transform: rotate(45deg);
   }
   ul.topics li b, ul.topics li strong{ color: var(--ink); font-weight: 600; }
   ul.topics li code{
@@ -180,18 +228,21 @@
   }
 
   .project-tag{
-    display:inline-flex; align-items:center; gap: 9px; margin-top: 24px; padding: 10px 16px;
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
-    text-transform: uppercase; font-weight: 700;
-    color: var(--accent-strong); background: var(--accent-soft);
-    border: 1px solid var(--accent); border-radius: 999px;
+    display:inline-flex; align-items:center; gap: 9px; margin-top: 24px; padding: 10px 18px;
+    font-family: var(--display); font-size: 14px; letter-spacing: 0.1em;
+    font-weight: normal;
+    color: #ffffff; background: var(--accent);
+    border: 1px solid var(--accent-strong); border-radius: 4px;
+    box-shadow: 0 0 16px rgba(210,28,28,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
   }
-  .project-tag::before{ content: "▸"; font-size: 11px; }
+  .project-tag::before{ content: "▸"; font-size: 11px; font-style: normal; }
 
   footer{
     padding: 40px 6vw 60px; font-family: var(--mono); font-size: 12px;
     color: var(--ink-faint); display:flex; justify-content: space-between;
     flex-wrap: wrap; gap: 10px;
+    border-top: 1px solid var(--line);
   }
 
   @media (max-width: 900px){
@@ -205,7 +256,9 @@
 <body>
 
 <div class="topbar">
-  <div class="brand"><span class="dot">●</span> <b>java-fullstack</b>/syllabus.md</div>
+  <div class="brand">
+    <img src="eec49ec9-7726-4267-9409-c64eb9840307-removebg-preview.png" alt="BugBiceps logo" class="brand-logo">
+  </div>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
     <span id="themeLabel">Dark</span>
     <span class="toggle-track"><span class="toggle-thumb"></span></span>
@@ -214,55 +267,80 @@
 
 <section class="hero">
   <p class="hero-eyebrow">Structured Curriculum</p>
-  <h1>Java Full Stack<span class="slash">.</span>Syllabus</h1>
-  <p>A module-by-module path from core Java through backend, data, messaging, containers, AI integration, and the frontend layer — every stop closes with a hands-on build, ending in full end-to-end projects.</p>
+  <h1>The Arc<span class="slash">.</span>Syllabus</h1>
+  <p>A phase-by-phase path from Java foundations through backend engineering, systems, databases, Spring Boot, security, AI integration, and the frontend layer — every phase builds toward real production-grade software.</p>
   <div class="meta-row">
-    <div class="meta-item"><span class="n">17</span><span class="l">Modules</span></div>
-    <div class="meta-item"><span class="n">21</span><span class="l">Learning Blocks</span></div>
-    <div class="meta-item"><span class="n">17</span><span class="l">Projects</span></div>
+    <div class="meta-item"><span class="n">16</span><span class="l">Phases</span></div>
+    <div class="meta-item"><span class="n">~50</span><span class="l">Weeks Total</span></div>
+    <div class="meta-item"><span class="n">Java</span><span class="l">Oriented</span></div>
+    <div class="meta-item"><span class="n">AI</span><span class="l">Integrated</span></div>
   </div>
 </section>
 
 <div class="layout">
   <nav class="rail" id="rail">
-    <div class="rail-title">Modules</div>
-    <a href="#m-01">01 · Core Java</a>
-    <a href="#m-02">02 · Advanced Java</a>
-    <a href="#m-03">03 · SQL</a>
-    <a href="#m-04">04 · Web Fundamentals</a>
-    <a href="#m-05">05 · Spring</a>
-    <a href="#m-06">06 · Spring Boot</a>
-    <a href="#m-07">07 · JPA / Hibernate</a>
-    <a href="#m-08">08 · Spring Security</a>
-    <a href="#m-09">09 · Spring AI <span class="tag">new</span></a>
-    <a href="#m-10">10 · Testing</a>
-    <a href="#m-11">11 · Docker</a>
-    <a href="#m-12">12 · Redis</a>
-    <a href="#m-13">13 · Kafka</a>
-    <a href="#m-14">14 · Microservices</a>
-    <a href="#m-15">15 · HTML / CSS / JS</a>
-    <a href="#m-16">16 · React</a>
-    <a href="#m-17">17 · Full Stack Projects</a>
+    <div class="rail-title">Phases</div>
+    <a href="#p-01"><span class="rail-label"></span>01 · Java Foundation</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-02"><span class="rail-label">02 · Core Java Engineering</span><span class="rail-time">4 wks</span></a>
+    <a href="#p-03"><span class="rail-label">03 · Internals &amp; Concurrency</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-04"><span class="rail-label">04 · Programming &amp; DSA</span><span class="rail-time">5 wks</span></a>
+    <a href="#p-05"><span class="rail-label">05 · Database &amp; SQL</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-06"><span class="rail-label">06 · Web &amp; Backend Fundamentals</span><span class="rail-time">1 wk</span></a>
+    <a href="#p-07"><span class="rail-label">07 · Spring &amp; Spring Boot</span><span class="rail-time">4 wks</span></a>
+    <a href="#p-08"><span class="rail-label">08 · Database with Spring</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-09"><span class="rail-label">09 · Backend Security</span><span class="rail-time">2 wks</span></a>
+    <a href="#p-10"><span class="rail-label">10 · Frontend</span><span class="rail-time">4 wks</span></a>
+    <a href="#p-11"><span class="rail-label">11 · Full-Stack Development</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-12"><span class="rail-label">12 · Software Engineering</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-13"><span class="rail-label">13 · System Design</span><span class="rail-time">4 wks</span></a>
+    <a href="#p-14"><span class="rail-label">14 · DevOps &amp; Cloud</span><span class="rail-time">3 wks</span></a>
+    <a href="#p-15"><span class="rail-label">15 · Production Engineering</span><span class="rail-time">2 wks</span></a>
+    <a href="#p-16"><span class="rail-label">16 · AI for Java Engineers</span><span class="rail-time">3 wks</span><span class="tag">new</span></a>
   </nav>
 
   <main>
 
-    <!-- 01 CORE JAVA -->
-    <section class="phase" id="m-01">
+    <!-- PHASE 01 -->
+    <section class="phase" id="p-01">
       <div class="phase-head">
-        <span class="phase-num">MODULE 01</span>
-        <h2 class="phase-title">Core Java</h2>
+        <span class="phase-num">PHASE 01</span>
+        <h2 class="phase-title">Java Foundation</h2>
+        <span class="phase-time">≈ 3 weeks</span>
       </div>
 
       <div class="module">
-        <h3 class="module-title">Java Basics Refresher</h3>
+        <h3 class="module-title">Getting Started with Java</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li><b>JVM, JDK, JRE</b> — how Java runs under the hood</li>
-          <li>Data types, variables, operators</li>
-          <li>Control statements — <code>if</code>, <code>switch</code>, loops</li>
-          <li>Arrays &amp; Strings</li>
-          <li>Methods &amp; overloading</li>
+          <li><b>JVM, JDK, JRE</b> — how Java compiles and runs</li>
+          <li>Installing Java &amp; setting up the development environment</li>
+          <li>Writing &amp; running your first Java program</li>
+          <li>Data types, variables &amp; literals</li>
+          <li>Operators — arithmetic, relational, logical, bitwise</li>
+          <li>Type casting — implicit &amp; explicit</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Control Flow</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Conditional statements — <code>if</code>, <code>else if</code>, <code>switch</code></li>
+          <li>Loops — <code>for</code>, <code>while</code>, <code>do-while</code>, enhanced <code>for</code></li>
+          <li>Break, continue &amp; labeled statements</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Arrays, Strings &amp; Methods</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>1D and 2D arrays — declaration, iteration, manipulation</li>
+          <li>String class — common methods, immutability</li>
+          <li><code>StringBuilder</code> vs <code>String</code></li>
+          <li>Method definition, parameters, return types</li>
+          <li>Method overloading &amp; varargs</li>
+          <li>Recursion basics</li>
         </ul>
       </div>
 
@@ -270,128 +348,258 @@
         <h3 class="module-title">Object-Oriented Programming (OOP)</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Classes &amp; Objects</li>
-          <li>Constructors &amp; <code>this</code> keyword</li>
-          <li>Inheritance, Composition, Association</li>
-          <li>Method Overriding &amp; Polymorphism</li>
-          <li><code>super</code> keyword</li>
-          <li>Abstract classes &amp; Interfaces</li>
-          <li>Encapsulation &amp; Access Modifiers</li>
+          <li>Classes &amp; objects — fields, methods, constructors</li>
+          <li><code>this</code> keyword &amp; constructor chaining</li>
+          <li>Encapsulation &amp; access modifiers — <code>private</code>, <code>protected</code>, <code>public</code></li>
+          <li>Inheritance &amp; <code>super</code> keyword</li>
+          <li>Method overriding &amp; runtime polymorphism</li>
+          <li>Abstract classes &amp; interfaces</li>
+          <li>Composition vs inheritance</li>
+          <li>Static members &amp; <code>final</code> keyword</li>
+          <li>Nested &amp; inner classes</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 02 ADVANCED JAVA -->
-    <section class="phase" id="m-02">
+    <!-- PHASE 02 -->
+    <section class="phase" id="p-02">
       <div class="phase-head">
-        <span class="phase-num">MODULE 02</span>
-        <h2 class="phase-title">Advanced Java</h2>
+        <span class="phase-num">PHASE 02</span>
+        <h2 class="phase-title">Core Java Engineering</h2>
+        <span class="phase-time">≈ 4 weeks</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">Part 01 — Advanced Java</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Exception Handling — Checked, Unchecked, Custom</li>
-          <li>Collections Framework</li>
-          <li>Generics</li>
-          <li>Java I/O &amp; NIO</li>
-          <li>Multithreading &amp; Concurrency basics</li>
-          <li>Lambda expressions &amp; Streams API</li>
-          <li>Functional Interfaces</li>
-          <li>Java 8–17 Features — <code>var</code>, records, switch expressions, pattern matching</li>
+          <li><b>Exception Handling</b> — checked vs unchecked, <code>try-catch-finally</code>, <code>try-with-resources</code></li>
+          <li><b>Custom Exceptions</b> — extending <code>Exception</code> &amp; <code>RuntimeException</code></li>
+          <li><b>Collections Framework</b> — overview &amp; choosing the right structure</li>
+          <li><b>List</b> — <code>ArrayList</code>, <code>LinkedList</code>, <code>CopyOnWriteArrayList</code></li>
+          <li><b>Set</b> — <code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></li>
+          <li><b>Map</b> — <code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>EnumMap</code></li>
+          <li><b>Queue</b> — <code>PriorityQueue</code>, <code>ArrayDeque</code>, <code>BlockingQueue</code></li>
+          <li><b>Generics</b> — type parameters, bounded types, wildcards</li>
+          <li><b>File Handling</b> — <code>File</code>, <code>FileReader</code>, <code>BufferedReader</code>, NIO <code>Path</code> &amp; <code>Files</code></li>
+          <li><b>Enums</b> — fields, methods, <code>EnumSet</code>, <code>EnumMap</code></li>
+          <li><b>Date &amp; Time API</b> — <code>LocalDate</code>, <code>LocalDateTime</code>, <code>ZonedDateTime</code>, <code>DateTimeFormatter</code></li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Part 02 — Modern Java</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li><b>Lambda Expressions</b> — syntax, effectively final, capturing variables</li>
+          <li><b>Functional Interfaces</b> — <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code>, <code>BiFunction</code></li>
+          <li><b>Stream API</b> — <code>filter</code>, <code>map</code>, <code>flatMap</code>, <code>reduce</code>, <code>collect</code>, parallel streams</li>
+          <li><b>Optional</b> — avoiding null, <code>map</code>, <code>flatMap</code>, <code>orElseThrow</code></li>
+          <li><b>Method References</b> — static, instance, constructor references</li>
+          <li><b>Records</b> — immutable data carriers, compact constructors</li>
+          <li><b>Modern Java Features</b> — <code>var</code>, sealed classes, pattern matching for <code>instanceof</code>, switch expressions, text blocks</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 03 SQL -->
-    <section class="phase" id="m-03">
+    <!-- PHASE 03 -->
+    <section class="phase" id="p-03">
       <div class="phase-head">
-        <span class="phase-num">MODULE 03</span>
-        <h2 class="phase-title">SQL</h2>
+        <span class="phase-num">PHASE 03</span>
+        <h2 class="phase-title">Java Internals &amp; Concurrency</h2>
+        <span class="phase-time">≈ 3 weeks</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">JVM Internals</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li><b>JVM Architecture</b> — class loader subsystem, runtime data areas, execution engine</li>
+          <li><b>Class Loading</b> — bootstrap, extension, application class loaders; loading, linking, initialization</li>
+          <li><b>Stack &amp; Heap</b> — what lives where, stack frames, object layout</li>
+          <li><b>Object Creation</b> — <code>new</code> keyword internals, object allocation, initialization order</li>
+          <li><b>Memory Management</b> — young generation, old generation, metaspace</li>
+          <li><b>Garbage Collection</b> — GC roots, mark-and-sweep, G1GC, ZGC, tuning basics</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Concurrency</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li><b>Process vs Thread</b> — differences, when to use each</li>
+          <li><b>Thread Lifecycle</b> — new, runnable, blocked, waiting, timed-waiting, terminated</li>
+          <li><b>Synchronization</b> — <code>synchronized</code> methods &amp; blocks, intrinsic locks</li>
+          <li><b>Locks</b> — <code>ReentrantLock</code>, <code>ReadWriteLock</code>, <code>StampedLock</code></li>
+          <li><b>Race Conditions</b> — visibility, atomicity, happens-before, <code>volatile</code></li>
+          <li><b>Deadlocks</b> — detection, prevention, lock ordering</li>
+          <li><b>Executors</b> — <code>Executor</code>, <code>ExecutorService</code>, <code>ScheduledExecutorService</code></li>
+          <li><b>Thread Pools</b> — fixed, cached, scheduled, work-stealing pool</li>
+          <li><b>Concurrent Collections</b> — <code>ConcurrentHashMap</code>, <code>CopyOnWriteArrayList</code>, <code>LinkedBlockingQueue</code></li>
+          <li><b><code>Future</code></b> — submitting callables, <code>get()</code>, cancellation</li>
+          <li><b><code>CompletableFuture</code></b> — async pipelines, <code>thenApply</code>, <code>thenCompose</code>, <code>allOf</code>, exception handling</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 04 -->
+    <section class="phase" id="p-04">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 04</span>
+        <h2 class="phase-title">Programming &amp; DSA</h2>
+        <span class="phase-time">≈ 5 weeks</span>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Algorithmic Thinking</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Time &amp; space complexity — Big-O analysis</li>
+          <li>Recursion &amp; backtracking in Java</li>
+          <li>Sorting algorithms — bubble, selection, insertion, merge, quick sort</li>
+          <li>Searching algorithms — linear, binary search</li>
+          <li>Two-pointer &amp; sliding window patterns</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Data Structures in Java</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Arrays &amp; dynamic arrays — implementing with Java generics</li>
+          <li>Linked lists — singly, doubly, circular</li>
+          <li>Stacks &amp; queues — array and linked-list backed</li>
+          <li>Hash tables — collision handling, open addressing, Java <code>HashMap</code> internals</li>
+          <li>Trees — binary trees, BST, AVL, traversals</li>
+          <li>Heaps &amp; priority queues — <code>PriorityQueue</code> in Java</li>
+          <li>Graphs — adjacency list/matrix, BFS, DFS in Java</li>
+          <li>Dynamic programming — memoization &amp; tabulation patterns</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 05 -->
+    <section class="phase" id="p-05">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 05</span>
+        <h2 class="phase-title">Database &amp; SQL</h2>
+        <span class="phase-time">≈ 3 weeks</span>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Relational Database Fundamentals</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
           <li>What is a relational database? Tables, rows, columns, constraints</li>
-          <li>Queries in SQL — DML, DQL, DDL</li>
-          <li>Primary vs foreign keys, candidate keys</li>
+          <li>Primary keys, foreign keys, candidate keys, composite keys</li>
           <li>Normalization — 1NF, 2NF, 3NF, BCNF</li>
-          <li>Table Joins in SQL</li>
-          <li>Indexing and scaling SQL servers</li>
-          <li>Transactions and concurrency in SQL</li>
+          <li>Entity-relationship (ER) modeling</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">SQL in Depth</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>DDL — <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></li>
+          <li>DML — <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></li>
+          <li>DQL — <code>SELECT</code>, filtering, ordering, grouping</li>
+          <li>Joins — <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>FULL</code>, <code>CROSS</code>, self joins</li>
+          <li>Subqueries, CTEs &amp; window functions</li>
+          <li>Indexing — B-tree, covering indexes, query plans</li>
+          <li>Transactions — ACID, isolation levels, <code>COMMIT</code>, <code>ROLLBACK</code></li>
+          <li>Stored procedures &amp; triggers basics</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">PostgreSQL</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Setting up PostgreSQL locally &amp; with Docker</li>
+          <li>PostgreSQL-specific types — <code>jsonb</code>, arrays, <code>uuid</code></li>
+          <li>Connecting to PostgreSQL from Java with JDBC</li>
+          <li>Query optimization &amp; <code>EXPLAIN ANALYZE</code></li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 04 WEB FUNDAMENTALS -->
-    <section class="phase" id="m-04">
+    <!-- PHASE 06 -->
+    <section class="phase" id="p-06">
       <div class="phase-head">
-        <span class="phase-num">MODULE 04</span>
-        <h2 class="phase-title">Web Fundamentals</h2>
+        <span class="phase-num">PHASE 06</span>
+        <h2 class="phase-title">Web &amp; Backend Fundamentals</h2>
+        <span class="phase-time">≈ 1 week</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">How the Web Works</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Introduction to the Web</li>
-          <li>URLs &amp; Resources</li>
-          <li>Client-Server Interaction</li>
-          <li>HTTP methods, headers &amp; status codes</li>
-          <li>REST &amp; APIs</li>
+          <li>Client-server model — request/response cycle</li>
+          <li>DNS, IP addresses, ports &amp; sockets</li>
+          <li>TCP/IP &amp; TLS/SSL basics</li>
+          <li>URLs, URIs &amp; resource identification</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">HTTP &amp; REST</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>HTTP methods — <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code></li>
+          <li>HTTP headers, status codes &amp; response bodies</li>
+          <li>RESTful API design — resources, endpoints, versioning</li>
+          <li>JSON as the data interchange format</li>
+          <li>API testing with cURL &amp; Postman</li>
+          <li>Stateless vs stateful APIs, cookies &amp; sessions</li>
+          <li>Introduction to OpenAPI / Swagger</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 05 SPRING -->
-    <section class="phase" id="m-05">
+    <!-- PHASE 07 -->
+    <section class="phase" id="p-07">
       <div class="phase-head">
-        <span class="phase-num">MODULE 05</span>
-        <h2 class="phase-title">Spring</h2>
+        <span class="phase-num">PHASE 07</span>
+        <h2 class="phase-title">Spring &amp; Spring Boot</h2>
+        <span class="phase-time">≈ 4 weeks</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">Spring Core</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Dependency Injection (DI) &amp; Inversion of Control (IoC)</li>
-          <li>Spring Beans &amp; Scopes</li>
-          <li>Bean lifecycle &amp; <code>@PostConstruct</code> / <code>@PreDestroy</code></li>
-          <li>Core annotations — <code>@Controller</code>, <code>@Component</code>, <code>@Service</code>, <code>@Repository</code></li>
-          <li><code>@Autowired</code> &amp; Qualifiers</li>
-          <li>Spring Configuration — Java-based, XML-based, Annotation-based</li>
-          <li>Aspect-Oriented Programming (AOP) basics</li>
-          <li>Spring Interceptors</li>
+          <li>Inversion of Control (IoC) &amp; Dependency Injection (DI)</li>
+          <li>Spring beans — scopes, lifecycle, <code>@PostConstruct</code> / <code>@PreDestroy</code></li>
+          <li>Stereotype annotations — <code>@Component</code>, <code>@Service</code>, <code>@Repository</code>, <code>@Controller</code></li>
+          <li><code>@Autowired</code>, <code>@Qualifier</code> &amp; constructor injection</li>
+          <li>Java-based &amp; annotation-based configuration</li>
+          <li>Aspect-Oriented Programming (AOP) — <code>@Aspect</code>, pointcuts, advice types</li>
+          <li>Spring Events &amp; Interceptors</li>
         </ul>
       </div>
 
-      <span class="project-tag">Project</span>
-    </section>
-
-    <!-- 06 SPRING BOOT -->
-    <section class="phase" id="m-06">
-      <div class="phase-head">
-        <span class="phase-num">MODULE 06</span>
-        <h2 class="phase-title">Spring Boot</h2>
-      </div>
-
       <div class="module">
-        <h3 class="module-title">Spring Boot Basics</h3>
+        <h3 class="module-title">Spring Boot</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>What is Spring Boot? Why it's used?</li>
-          <li><code>application.properties</code> &amp; <code>application.yml</code></li>
-          <li>Auto-configuration &amp; Starter dependencies</li>
-          <li>Spring Boot project structure</li>
-          <li>Running a Spring Boot application</li>
-          <li>Profiles in Spring Boot — dev, test, prod</li>
+          <li>Spring Boot auto-configuration &amp; starter dependencies</li>
+          <li><code>application.properties</code> / <code>application.yml</code> &amp; profiles</li>
+          <li>Spring Boot project structure &amp; embedded server</li>
+          <li>Actuator — health checks, metrics &amp; custom endpoints</li>
         </ul>
       </div>
 
@@ -399,281 +607,433 @@
         <h3 class="module-title">Building REST APIs</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li><code>@RestController</code> vs <code>@Controller</code></li>
-          <li>Request mapping annotations — <code>@GetMapping</code>, <code>@PostMapping</code>, etc.</li>
-          <li>Path variables &amp; query parameters</li>
-          <li>Request &amp; Response objects — <code>@RequestBody</code>, <code>@ResponseBody</code></li>
-          <li>JSON serialization/deserialization — Jackson</li>
-          <li>Connecting with other microservices — Feign Clients</li>
-          <li>Global exception handling — <code>@ControllerAdvice</code></li>
-          <li>Bean validation — <code>@Valid</code> &amp; <code>@NotNull</code></li>
+          <li><code>@RestController</code>, <code>@RequestMapping</code> &amp; HTTP method annotations</li>
+          <li>Path variables, query parameters &amp; request bodies</li>
+          <li>Jackson — JSON serialization, <code>@JsonProperty</code>, custom serializers</li>
+          <li>Bean validation — <code>@Valid</code>, <code>@NotNull</code>, <code>@Size</code>, custom validators</li>
+          <li>Global exception handling — <code>@ControllerAdvice</code> &amp; <code>@ExceptionHandler</code></li>
+          <li>Feign clients for inter-service HTTP calls</li>
+          <li>API documentation with Springdoc OpenAPI</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 07 JPA / HIBERNATE -->
-    <section class="phase" id="m-07">
+    <!-- PHASE 08 -->
+    <section class="phase" id="p-08">
       <div class="phase-head">
-        <span class="phase-num">MODULE 07</span>
-        <h2 class="phase-title">JPA / Hibernate</h2>
+        <span class="phase-num">PHASE 08</span>
+        <h2 class="phase-title">Database with Spring</h2>
+        <span class="phase-time">≈ 3 weeks</span>
       </div>
 
       <div class="module">
-        <h3 class="module-title">Spring Data JPA</h3>
+        <h3 class="module-title">Spring Data JPA &amp; Hibernate</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Introduction to ORM &amp; Hibernate</li>
-          <li>JPA annotations — <code>@Entity</code>, <code>@Id</code>, <code>@GeneratedValue</code></li>
-          <li>Repository pattern &amp; Spring Data Repositories</li>
-          <li>Derived query methods</li>
-          <li>JPQL &amp; native queries</li>
-          <li>Pagination &amp; sorting</li>
+          <li>ORM concepts &amp; Hibernate as the JPA provider</li>
+          <li>JPA annotations — <code>@Entity</code>, <code>@Id</code>, <code>@GeneratedValue</code>, <code>@Column</code></li>
+          <li>Relationships — <code>@OneToMany</code>, <code>@ManyToOne</code>, <code>@ManyToMany</code>, <code>@OneToOne</code></li>
+          <li>Fetch types — <code>LAZY</code> vs <code>EAGER</code>, N+1 problem &amp; fixes</li>
+          <li>Repository pattern — <code>JpaRepository</code>, <code>CrudRepository</code></li>
+          <li>Derived query methods &amp; <code>@Query</code> with JPQL &amp; native SQL</li>
+          <li>Pagination &amp; sorting with <code>Pageable</code></li>
+          <li>Transactions — <code>@Transactional</code>, propagation &amp; isolation</li>
+          <li>Database migrations — Flyway &amp; Liquibase</li>
         </ul>
       </div>
 
       <div class="module">
-        <h3 class="module-title">Working with PostgreSQL</h3>
+        <h3 class="module-title">NoSQL with Spring</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Connecting Spring Boot to PostgreSQL</li>
-          <li>Transactions — <code>@Transactional</code></li>
-          <li>Database migrations with Flyway/Liquibase</li>
-        </ul>
-      </div>
-
-      <span class="project-tag">Project</span>
-    </section>
-
-    <!-- 08 SPRING SECURITY -->
-    <section class="phase" id="m-08">
-      <div class="phase-head">
-        <span class="phase-num">MODULE 08</span>
-        <h2 class="phase-title">Spring Security</h2>
-      </div>
-
-      <div class="module">
-        <p class="learn-label">Learning</p>
-        <ul class="topics">
-          <li>Basics of authentication &amp; authorization</li>
-          <li>In-memory authentication</li>
-          <li>Role-based access control</li>
-          <li>JWT authentication &amp; stateless APIs</li>
-          <li>OAuth2 / social login basics</li>
+          <li>Introduction to NoSQL — document, key-value, column, graph stores</li>
+          <li>Spring Data MongoDB — <code>@Document</code>, repositories, queries</li>
+          <li>Redis with Spring — caching via <code>@Cacheable</code>, <code>@CacheEvict</code>, session storage</li>
+          <li>When to use SQL vs NoSQL in Java backends</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 09 SPRING AI -->
-    <section class="phase" id="m-09">
+    <!-- PHASE 09 -->
+    <section class="phase" id="p-09">
       <div class="phase-head">
-        <span class="phase-num">MODULE 09</span>
-        <h2 class="phase-title">Spring AI</h2>
-        <span class="phase-note">follows naturally once Boot + Security are solid</span>
+        <span class="phase-num">PHASE 09</span>
+        <h2 class="phase-title">Backend Security</h2>
+        <span class="phase-time">≈ 2 weeks</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">Spring Security</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Introduction to Spring AI &amp; its role in the Spring ecosystem</li>
-          <li>Connecting to model providers — OpenAI, Anthropic, local/Ollama models</li>
-          <li><code>ChatClient</code> API &amp; conversational endpoints</li>
-          <li>Prompt templates &amp; structured output mapping</li>
-          <li>Function/tool calling from a Spring AI application</li>
-          <li>Embeddings &amp; vector stores</li>
-          <li>Retrieval-Augmented Generation (RAG) with Spring AI</li>
-          <li>Streaming responses in REST APIs</li>
+          <li>Authentication vs authorization — concepts &amp; Spring Security architecture</li>
+          <li>Security filter chain &amp; <code>SecurityFilterChain</code> configuration</li>
+          <li>In-memory &amp; database-backed authentication</li>
+          <li>Password hashing — <code>BCryptPasswordEncoder</code></li>
+          <li>Role-based access control — <code>@PreAuthorize</code>, <code>@Secured</code></li>
+          <li><b>JWT</b> — structure, signing, stateless REST API authentication</li>
+          <li>Refresh tokens &amp; token revocation</li>
+          <li>OAuth2 &amp; OpenID Connect — authorization code flow, social login</li>
+          <li>CORS &amp; CSRF configuration in Spring Boot</li>
+          <li>Method-level security</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Security Best Practices</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>OWASP Top 10 — SQL injection, XSS, IDOR, broken auth</li>
+          <li>Input validation &amp; sanitization in Java</li>
+          <li>Secrets management — environment variables, Vault, AWS SSM</li>
+          <li>Rate limiting &amp; API throttling</li>
+          <li>HTTPS &amp; TLS certificate setup</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 10 TESTING -->
-    <section class="phase" id="m-10">
+    <!-- PHASE 10 -->
+    <section class="phase" id="p-10">
       <div class="phase-head">
-        <span class="phase-num">MODULE 10</span>
-        <h2 class="phase-title">Testing</h2>
+        <span class="phase-num">PHASE 10</span>
+        <h2 class="phase-title">Frontend</h2>
+        <span class="phase-time">≈ 4 weeks</span>
+        <span class="phase-note">JS-oriented — serves the Java backend</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">HTML &amp; CSS</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Unit testing with JUnit 5</li>
-          <li>Mocking with Mockito</li>
-          <li>Testing REST controllers — <code>MockMvc</code></li>
-          <li>Integration testing in Spring Boot</li>
-          <li>Testcontainers for real database/service tests</li>
-          <li>Test coverage &amp; best practices</li>
+          <li>HTML5 semantics — structure, forms, accessibility basics</li>
+          <li>CSS layout — Flexbox &amp; Grid</li>
+          <li>Responsive design &amp; media queries</li>
+          <li>CSS variables &amp; modern selectors</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">JavaScript &amp; TypeScript</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>JS fundamentals — types, closures, hoisting, <code>this</code></li>
+          <li>ES6+ features — arrow functions, destructuring, spread, modules</li>
+          <li>DOM manipulation &amp; event handling</li>
+          <li>Promises, <code>async/await</code>, Fetch API</li>
+          <li>Consuming Java REST APIs from the browser</li>
+          <li>TypeScript basics — types, interfaces, generics for Java developers</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">React</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Components, JSX &amp; the virtual DOM</li>
+          <li>Props &amp; state management</li>
+          <li>Hooks — <code>useState</code>, <code>useEffect</code>, <code>useContext</code>, custom hooks</li>
+          <li>Routing with React Router</li>
+          <li>Forms, controlled inputs &amp; validation</li>
+          <li>Calling Spring Boot APIs — Axios, token storage &amp; auth headers</li>
+          <li>State management — Context API &amp; Zustand basics</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 11 DOCKER -->
-    <section class="phase" id="m-11">
+    <!-- PHASE 11 -->
+    <section class="phase" id="p-11">
       <div class="phase-head">
-        <span class="phase-num">MODULE 11</span>
-        <h2 class="phase-title">Docker</h2>
+        <span class="phase-num">PHASE 11</span>
+        <h2 class="phase-title">Full-Stack Development</h2>
+        <span class="phase-time">≈ 3 weeks</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">Wiring Frontend to Backend</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Connecting React to a Spring Boot REST API</li>
+          <li>End-to-end authentication flow — JWT from login to protected route</li>
+          <li>CORS configuration on the Spring Boot side</li>
+          <li>Environment configuration for dev vs prod</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Full-Stack Projects</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Building a full CRUD application — React + Spring Boot + PostgreSQL</li>
+          <li>File uploads — Java backend (<code>MultipartFile</code>) + React frontend</li>
+          <li>Real-time features — WebSockets in Spring Boot, consuming in React</li>
+          <li>Combining caching, messaging &amp; AI features in one system</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 12 -->
+    <section class="phase" id="p-12">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 12</span>
+        <h2 class="phase-title">Software Engineering</h2>
+        <span class="phase-time">≈ 3 weeks</span>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Design Principles &amp; Patterns</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>SOLID principles with Java examples</li>
+          <li>DRY, KISS &amp; YAGNI in practice</li>
+          <li>Creational patterns — Singleton, Factory, Builder, Prototype</li>
+          <li>Structural patterns — Adapter, Decorator, Proxy, Facade</li>
+          <li>Behavioral patterns — Strategy, Observer, Command, Template Method</li>
+          <li>Patterns used in Spring — Proxy (AOP), Template (JdbcTemplate), Factory (BeanFactory)</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Testing in Java</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Unit testing with JUnit 5 — <code>@Test</code>, <code>@BeforeEach</code>, assertions</li>
+          <li>Mocking with Mockito — <code>@Mock</code>, <code>@InjectMocks</code>, stubbing &amp; verification</li>
+          <li>Testing Spring Boot — <code>@SpringBootTest</code>, <code>MockMvc</code>, <code>@WebMvcTest</code></li>
+          <li>Integration testing with Testcontainers — real PostgreSQL &amp; Redis</li>
+          <li>Test coverage with JaCoCo</li>
+          <li>TDD fundamentals &amp; red-green-refactor cycle</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Clean Code &amp; Architecture</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Layered architecture — controller, service, repository</li>
+          <li>Hexagonal architecture &amp; ports/adapters in Java</li>
+          <li>Domain-Driven Design (DDD) basics — aggregates, value objects, repositories</li>
+          <li>Code review practices &amp; refactoring techniques</li>
+          <li>Version control with Git — branching strategies, conventional commits</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 13 -->
+    <section class="phase" id="p-13">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 13</span>
+        <h2 class="phase-title">System Design</h2>
+        <span class="phase-time">≈ 4 weeks</span>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Distributed Systems Fundamentals</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>CAP theorem — consistency, availability, partition tolerance</li>
+          <li>Horizontal vs vertical scaling</li>
+          <li>Load balancing strategies</li>
+          <li>CDN, caching layers &amp; cache invalidation</li>
+          <li>Database sharding &amp; replication</li>
+          <li>Consistent hashing</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Microservices Architecture</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Microservices vs monolith — trade-offs</li>
+          <li>Service discovery — Eureka, Consul</li>
+          <li>API Gateway — Spring Cloud Gateway, routing &amp; filters</li>
+          <li>Centralized configuration — Spring Cloud Config Server</li>
+          <li>Resilience patterns — circuit breaker (Resilience4j), retry, bulkhead</li>
+          <li>Saga pattern for distributed transactions</li>
+          <li>Event-driven architecture with Kafka</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Messaging &amp; Streaming</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Apache Kafka — topics, partitions, consumer groups</li>
+          <li>Producers &amp; consumers with Spring Kafka</li>
+          <li>Serialization — JSON &amp; Avro</li>
+          <li>Event sourcing &amp; CQRS patterns</li>
+          <li>RabbitMQ basics &amp; Spring AMQP</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">System Design Practice</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Designing a URL shortener</li>
+          <li>Designing a notification service</li>
+          <li>Designing a rate limiter</li>
+          <li>Designing a ride-sharing backend in Java</li>
+          <li>System design interview frameworks &amp; communication</li>
+        </ul>
+      </div>
+
+      <span class="project-tag">Project</span>
+    </section>
+
+    <!-- PHASE 14 -->
+    <section class="phase" id="p-14">
+      <div class="phase-head">
+        <span class="phase-num">PHASE 14</span>
+        <h2 class="phase-title">DevOps &amp; Cloud</h2>
+        <span class="phase-time">≈ 3 weeks</span>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Containerization</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
           <li>Containers vs virtual machines</li>
-          <li>Writing a <code>Dockerfile</code> for a Spring Boot app</li>
-          <li>Building &amp; running images</li>
-          <li>Multi-container apps with <code>docker-compose</code> — including a PostgreSQL container</li>
+          <li>Writing a <code>Dockerfile</code> for a Spring Boot app — multi-stage builds</li>
+          <li>Building &amp; running Docker images</li>
+          <li>Multi-container apps with <code>docker-compose</code> — app + PostgreSQL + Redis</li>
           <li>Image optimization &amp; layer caching</li>
-          <li>Pushing to container registries</li>
+          <li>Container registries — Docker Hub, ECR, GCR</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Kubernetes</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Kubernetes architecture — nodes, pods, deployments, services</li>
+          <li>Deploying a Spring Boot app on Kubernetes</li>
+          <li>ConfigMaps &amp; Secrets for Java apps</li>
+          <li>Horizontal Pod Autoscaler</li>
+          <li>Ingress controllers &amp; load balancing</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">CI/CD &amp; Cloud</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>CI/CD pipelines — GitHub Actions for Java/Maven/Gradle projects</li>
+          <li>Automated testing in pipelines</li>
+          <li>Cloud fundamentals — AWS / GCP core services</li>
+          <li>Deploying Spring Boot on EC2, ECS, or App Runner</li>
+          <li>Managed databases — RDS, Cloud SQL</li>
+          <li>Infrastructure as Code basics — Terraform</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 12 REDIS -->
-    <section class="phase" id="m-12">
+    <!-- PHASE 15 -->
+    <section class="phase" id="p-15">
       <div class="phase-head">
-        <span class="phase-num">MODULE 12</span>
-        <h2 class="phase-title">Redis</h2>
+        <span class="phase-num">PHASE 15</span>
+        <h2 class="phase-title">Production Engineering</h2>
+        <span class="phase-time">≈ 2 weeks</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">Observability</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>In-memory data stores &amp; caching fundamentals</li>
-          <li>Spring Boot + Redis integration</li>
-          <li>Cache annotations — <code>@Cacheable</code>, <code>@CacheEvict</code></li>
-          <li>Session storage with Redis</li>
-          <li>Pub/Sub messaging basics</li>
+          <li>Structured logging with SLF4J &amp; Logback in Java</li>
+          <li>Distributed tracing — OpenTelemetry with Spring Boot</li>
+          <li>Metrics — Micrometer &amp; Prometheus integration</li>
+          <li>Dashboards with Grafana</li>
+          <li>Centralized logging — ELK stack (Elasticsearch, Logstash, Kibana)</li>
+          <li>Alerting &amp; on-call basics</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">Performance &amp; Reliability</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>JVM performance tuning — heap sizing, GC tuning, JVM flags</li>
+          <li>Profiling Java apps — VisualVM, async-profiler, JFR</li>
+          <li>Load testing — k6, Gatling for Spring Boot APIs</li>
+          <li>Connection pool tuning — HikariCP configuration</li>
+          <li>Graceful shutdown &amp; zero-downtime deployments</li>
+          <li>Feature flags &amp; canary releases</li>
+          <li>Incident response &amp; post-mortems</li>
         </ul>
       </div>
 
       <span class="project-tag">Project</span>
     </section>
 
-    <!-- 13 KAFKA -->
-    <section class="phase" id="m-13">
+    <!-- PHASE 16 -->
+    <section class="phase" id="p-16">
       <div class="phase-head">
-        <span class="phase-num">MODULE 13</span>
-        <h2 class="phase-title">Kafka</h2>
+        <span class="phase-num">PHASE 16</span>
+        <h2 class="phase-title">AI for Java Engineers</h2>
+        <span class="phase-time">≈ 3 weeks</span>
+        <span class="phase-note">Java-native AI integration</span>
       </div>
 
       <div class="module">
+        <h3 class="module-title">Spring AI</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Messaging &amp; event streaming fundamentals</li>
-          <li>Topics, partitions &amp; consumer groups</li>
-          <li>Producers &amp; consumers with Spring Kafka</li>
-          <li>Serialization — JSON/Avro</li>
-          <li>Event-driven architecture patterns</li>
-        </ul>
-      </div>
-
-      <span class="project-tag">Project</span>
-    </section>
-
-    <!-- 14 MICROSERVICES -->
-    <section class="phase" id="m-14">
-      <div class="phase-head">
-        <span class="phase-num">MODULE 14</span>
-        <h2 class="phase-title">Microservices</h2>
-      </div>
-
-      <div class="module">
-        <p class="learn-label">Learning</p>
-        <ul class="topics">
-          <li>Microservices architecture principles</li>
-          <li>Service discovery — Eureka</li>
-          <li>API Gateway patterns</li>
-          <li>Centralized configuration — Config Server</li>
-          <li>Resilience patterns — circuit breaker with Resilience4j</li>
-          <li>Inter-service communication — REST &amp; Feign</li>
-        </ul>
-      </div>
-
-      <span class="project-tag">Project</span>
-    </section>
-
-    <!-- 15 HTML / CSS / JS -->
-    <section class="phase" id="m-15">
-      <div class="phase-head">
-        <span class="phase-num">MODULE 15</span>
-        <h2 class="phase-title">HTML / CSS / JS</h2>
-      </div>
-
-      <div class="module">
-        <p class="learn-label">Learning</p>
-        <ul class="topics">
-          <li>HTML5 semantics &amp; structure</li>
-          <li>CSS layout — Flexbox &amp; Grid</li>
-          <li>Responsive design</li>
-          <li>JavaScript fundamentals &amp; ES6+ features</li>
-          <li>DOM manipulation &amp; events</li>
-          <li>Consuming APIs with the Fetch API</li>
-        </ul>
-      </div>
-
-      <span class="project-tag">Project</span>
-    </section>
-
-    <!-- 16 REACT -->
-    <section class="phase" id="m-16">
-      <div class="phase-head">
-        <span class="phase-num">MODULE 16</span>
-        <h2 class="phase-title">React</h2>
-      </div>
-
-      <div class="module">
-        <p class="learn-label">Learning</p>
-        <ul class="topics">
-          <li>Components &amp; JSX</li>
-          <li>Props &amp; state</li>
-          <li>Hooks — <code>useState</code>, <code>useEffect</code>, custom hooks</li>
-          <li>Routing with React Router</li>
-          <li>Forms &amp; controlled inputs</li>
-          <li>Calling Spring Boot APIs from React</li>
-          <li>State management basics</li>
-        </ul>
-      </div>
-
-      <span class="project-tag">Project</span>
-    </section>
-
-    <!-- 17 FULL STACK PROJECTS -->
-    <section class="phase" id="m-17">
-      <div class="phase-head">
-        <span class="phase-num">MODULE 17</span>
-        <h2 class="phase-title">Full Stack Projects</h2>
-      </div>
-
-      <div class="module">
-        <h3 class="module-title">Integration</h3>
-        <p class="learn-label">Learning</p>
-        <ul class="topics">
-          <li>Wiring a React frontend to a Spring Boot backend</li>
-          <li>End-to-end authentication flow</li>
-          <li>Combining PostgreSQL, caching, messaging &amp; AI features in one system</li>
+          <li>Introduction to Spring AI &amp; its role in the Spring ecosystem</li>
+          <li>Connecting to model providers — OpenAI, Anthropic, Ollama (local models)</li>
+          <li><code>ChatClient</code> API &amp; building conversational endpoints in Spring Boot</li>
+          <li>Prompt templates &amp; structured output mapping to Java records/POJOs</li>
+          <li>Function/tool calling from a Spring AI application</li>
+          <li>Streaming responses with Server-Sent Events</li>
         </ul>
       </div>
 
       <div class="module">
-        <h3 class="module-title">Deployment</h3>
+        <h3 class="module-title">Embeddings, Vector Search &amp; RAG</h3>
         <p class="learn-label">Learning</p>
         <ul class="topics">
-          <li>Packaging a Spring Boot application</li>
-          <li>Maven / Gradle build — <code>mvn clean package</code> produces a fat JAR</li>
-          <li>Run locally — <code>java -jar target/app.jar</code></li>
-          <li>Configuring <code>application.properties</code> for the prod profile</li>
-          <li>Externalizing secrets — env vars, <code>.env</code> files, AWS SSM, etc.</li>
-          <li>Deployment on Render / Railway / Heroku</li>
-          <li>CI/CD for Spring Boot</li>
-          <li>Deploying a PostgreSQL database independently — Neon / Supabase</li>
+          <li>Embeddings — what they are, generating them via Spring AI</li>
+          <li>Vector stores — pgvector, Pinecone, Weaviate with Spring AI</li>
+          <li>Retrieval-Augmented Generation (RAG) — document ingestion pipeline in Java</li>
+          <li>Semantic search over your own data</li>
+          <li>Hybrid search — combining keyword &amp; vector results</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">LangChain4j &amp; Agents</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>LangChain4j overview — chains, memory, tools in Java</li>
+          <li>Building AI agents with tool use in Java</li>
+          <li>Memory management — conversation history, windowing</li>
+          <li>Multi-step reasoning &amp; autonomous task execution</li>
+          <li>Integrating AI agents into Spring Boot microservices</li>
+        </ul>
+      </div>
+
+      <div class="module">
+        <h3 class="module-title">AI in Production</h3>
+        <p class="learn-label">Learning</p>
+        <ul class="topics">
+          <li>Prompt engineering &amp; prompt injection defense</li>
+          <li>Cost management — token tracking &amp; caching strategies</li>
+          <li>Evaluating LLM outputs — evals &amp; testing AI endpoints</li>
+          <li>Observability for AI — tracing LLM calls, latency, error rates</li>
+          <li>Fine-tuning considerations &amp; when to use RAG vs fine-tuning</li>
         </ul>
       </div>
 
@@ -684,8 +1044,8 @@
 </div>
 
 <footer>
-  <span>java-fullstack / syllabus.md</span>
-  <span>17 modules · core Java to full stack, with AI integration</span>
+  <span>BugBiceps / The Arc · syllabus</span>
+  <span>16 phases · Java foundation to production-grade AI-integrated systems</span>
 </footer>
 
 <script>
@@ -695,11 +1055,11 @@
 
   function applyTheme(theme){
     root.setAttribute('data-theme', theme);
-    themeLabel.textContent = theme === 'dark' ? 'Dark' : 'Light';
+    themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
   }
 
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(prefersDark ? 'dark' : 'light');
+  applyTheme('dark');
 
   toggleBtn.addEventListener('click', () => {
     const current = root.getAttribute('data-theme');
